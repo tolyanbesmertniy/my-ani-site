@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Мир аниме: культура и искусство Японии</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- НОВАЯ ШАПКА С FLEXBOX -->
+    <header class="main-header">
+        <div class="header-container">
+            <div class="logo">
+                <div class="logo-icon">
+                    <i class="fas fa-dragon"></i>
+                </div>
+                <div class="logo-text">
+                    <h1>Мир аниме</h1>
+                    <p>Культура и искусство Японии</p>
+                </div>
+            </div>
+            <nav>
+                <ul class="flex-nav">
+                    <li><a href="index.html" class="active">Главная</a></li>
+                    <li><a href="gallery.html">Галерея</a></li>
+                    <li><a href="contacts.html">Контакты</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+    
+    <main>
+        <section>
+            <h2>Что такое аниме?</h2>
+            <p>Аниме — это японская анимация, которая давно переросла рамки обычных мультфильмов и стала отдельным видом искусства. Оно охватывает самые разные жанры: от фэнтези и научной фантастики до драмы и романтики.</p>
+            <p>Отличительной чертой аниме является уникальный визуальный стиль с выразительными глазами персонажей, детализированными фонами и динамичными сценами сражений. Многие аниме-сериалы и фильмы поднимают глубокие философские и социальные вопросы.</p>
+            <p>Аниме стало глобальным культурным явлением, покорившим сердца миллионов зрителей по всему миру. Оно влияет на моду, музыку и даже образ мышления целых поколений.</p>
+            
+            <h2>Почему стоит смотреть аниме?</h2>
+            <ul>
+                <li>Богатое разнообразие жанров — каждый найдет что-то по своему вкусу</li>
+                <li>Глубокие сюжеты и проработанные персонажи</li>
+                <li>Уникальная анимация и художественный стиль</li>
+                <li>Возможность познакомиться с японской культурой и традициями</li>
+                <li>Темы, которые редко затрагиваются в западной анимации</li>
+            </ul>
+            
+            <h2>Популярные жанры аниме</h2>
+            <p>Сёнен (для юношей), сёдзё (для девушек), сэйнэн (для взрослых мужчин), дзёсэй (для взрослых женщин), меха (про роботов), исекай (попаданцы в другие миры), спокон (спортивное) и многие другие.</p>
+        </section>
+    </main>
+    
+    <!-- НОВЫЙ ГИБКИЙ ФУТЕР -->
+    <footer class="footer-flex">
+        <div class="footer-container">
+            <div class="footer-column">
+                <h4>О сайте</h4>
+                <ul>
+                    <li><a href="#"><i class="fas fa-info-circle"></i> О проекте</a></li>
+                    <li><a href="#"><i class="fas fa-newspaper"></i> Новости</a></li>
+                    <li><a href="#"><i class="fas fa-star"></i> Отзывы</a></li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h4>Навигация</h4>
+                <ul>
+                    <li><a href="index.html"><i class="fas fa-home"></i> Главная</a></li>
+                    <li><a href="gallery.html"><i class="fas fa-camera"></i> Галерея</a></li>
+                    <li><a href="contacts.html"><i class="fas fa-envelope"></i> Контакты</a></li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h4>Контакты</h4>
+                <ul>
+                    <li><i class="fas fa-envelope"></i> anime@world.com</li>
+                    <li><i class="fas fa-phone"></i> +7 (999) 123-45-67</li>
+                    <li><i class="fas fa-map-marker-alt"></i> Москва, Россия</li>
+                </ul>
+                <div class="social-flex">
+                    <a href="#" class="social-icon"><i class="fab fa-telegram"></i></a>
+                    <a href="#" class="social-icon"><i class="fab fa-instagram"></i></a>
+                    <a href="#" class="social-icon"><i class="fab fa-vk"></i></a>
+                    <a href="#" class="social-icon"><i class="fab fa-youtube"></i></a>
+                </div>
+            </div>
+            <div class="footer-column">
+                <h4>Подписка</h4>
+                <p style="margin-bottom: 15px;">Подпишитесь на новости</p>
+                <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+                    <input type="email" placeholder="Ваш email" style="flex: 1; padding: 10px; border-radius: 10px; border: none;">
+                    <button style="padding: 10px 20px; background: #ff6b8b; border: none; border-radius: 10px; color: white; cursor: pointer;">Подписаться</button>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; <span id="current-year"></span> Рябов Анатолий. Все права защищены.</p>
+            <p style="font-size: 12px; margin-top: 10px;">Разработано с любовью к аниме</p>
+        </div>
+    </footer>
+
+    <script>
+        document.getElementById('current-year').textContent = new Date().getFullYear();
+    </script>
+</body>
+</html>

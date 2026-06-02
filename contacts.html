@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Контакты - Мир аниме: культура и искусство Японии</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <header class="main-header">
+        <div class="header-container">
+            <div class="logo">
+                <div class="logo-icon">
+                    <i class="fas fa-dragon"></i>
+                </div>
+                <div class="logo-text">
+                    <h1>Мир аниме</h1>
+                    <p>Культура и искусство Японии</p>
+                </div>
+            </div>
+            <nav>
+                <ul class="flex-nav">
+                    <li><a href="index.html">Главная</a></li>
+                    <li><a href="gallery.html">Галерея</a></li>
+                    <li><a href="contacts.html" class="active">Контакты</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+    
+    <main class="contacts-page">
+        <div class="page-header" style="background: linear-gradient(135deg, #d63384, #ff6b8b);">
+            <h1><i class="fas fa-envelope-open-text"></i> Свяжитесь с нами</h1>
+            <p>Мы всегда рады новым знакомствам и обсуждению аниме-культуры!</p>
+        </div>
+        
+        <div class="contacts-flex">
+            <div class="info-card">
+                <h2><i class="fas fa-user-astronaut"></i> О разработчике</h2>
+                
+                <div class="developer-profile">
+                    <div class="avatar">
+                        <i class="fas fa-user-ninja"></i>
+                    </div>
+                    <div class="dev-info">
+                        <h3>Рябов Анатолий</h3>
+                        <span class="specialization"><i class="fas fa-tv"></i> Аниме-энтузиаст и веб-разработчик</span>
+                    </div>
+                </div>
+                
+                <div class="contact-details">
+                    <div class="contact-item">
+                        <i class="fas fa-envelope"></i>
+                        <div><a href="mailto:tolyarya8ov@yandex.ru">tolyarya8ov@yandex.ru</a></div>
+                    </div>
+                    <div class="contact-item">
+                        <i class="fas fa-comment"></i>
+                        <div><strong>Специализация:</strong> Рецензии на аниме, новости индустрии, обзоры сериалов</div>
+                    </div>
+                </div>
+                
+                <h3 style="color: #2c3e50; margin: 20px 0 15px;"><i class="fab fa-telegram-plane"></i> Социальные сети</h3>
+                <div class="social-links">
+                    <a href="#" class="social-link"><i class="fab fa-telegram"></i> Telegram</a>
+                    <a href="#" class="social-link"><i class="fab fa-instagram"></i> Instagram</a>
+                    <a href="#" class="social-link"><i class="fab fa-vk"></i> VK</a>
+                </div>
+                
+                <div class="location">
+                    <i class="fas fa-map-marker-alt" style="font-size: 30px; color: #d63384;"></i>
+                    <div>
+                        <strong>Географическое положение:</strong><br>
+                        Москва, Россия<br>
+                        <small>Часовой пояс: MSK (UTC+3)</small>
+                    </div>
+                </div>
+            </div>
+            <div class="contact-form">
+                <h2><i class="fas fa-paper-plane"></i> Написать сообщение</h2>
+                
+                <form id="feedbackForm">
+                    <div class="form-group required">
+                        <label for="name">Ваше имя</label>
+                        <input type="text" id="name" name="name" required 
+                               placeholder="Например: Александр" autocomplete="off">
+                    </div>
+                    
+                    <div class="form-group required">
+                        <label for="email">Email</label>
+                        <input type="email" id="email" name="email" required 
+                               placeholder="example@mail.com" autocomplete="off">
+                    </div>
+                    
+                    <div class="form-group required">
+                        <label for="subject">Тема сообщения</label>
+                        <select id="subject" name="subject" required>
+                            <option value="">Выберите тему</option>
+                            <option value="question">Вопрос по аниме</option>
+                            <option value="suggestion">Предложение по сайту</option>
+                            <option value="cooperation">Сотрудничество</option>
+                            <option value="other">Другое</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group required">
+                        <label for="message">Сообщение</label>
+                        <textarea id="message" name="message" rows="5" required 
+                                  placeholder="Напишите ваше сообщение здесь..."></textarea>
+                    </div>
+                    
+                    <div class="checkbox-group">
+                        <input type="checkbox" id="consent" name="consent" required>
+                        <span>Я согласен(на) на обработку персональных данных</span>
+                    </div>
+                    
+                    <button type="submit" class="submit-btn">
+                        <i class="fas fa-paper-plane"></i> Отправить сообщение
+                    </button>
+                </form>
+                <div id="formMessage"></div>
+            </div>
+        </div>
+        <div class="additional-flex">
+            <div class="info-block">
+                <h3><i class="fas fa-clock"></i> График доступности</h3>
+                <ul class="schedule-list">
+                    <li><span class="schedule-day">Понедельник - Пятница</span><span class="schedule-time">10:00 - 19:00</span></li>
+                    <li><span class="schedule-day">Суббота</span><span class="schedule-time">12:00 - 18:00</span></li>
+                    <li><span class="schedule-day weekend-schedule">Воскресенье</span><span class="schedule-time weekend-schedule">Выходной</span></li>
+                </ul>
+                <p style="margin-top: 15px; color: #666;"><i class="fas fa-info-circle"></i> Время указано по московскому времени (UTC+3)</p>
+            </div>
+            <div class="info-block">
+                <h3><i class="fas fa-question-circle"></i> Часто задаваемые вопросы</h3>
+                <div class="faq-item">
+                    <div class="faq-question">
+                        Как часто обновляется контент на сайте?
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">Новые материалы публикуются каждую неделю. Следите за обновлениями в нашей галерее!</div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question">
+                        Могу ли я предложить свою тему для статьи?
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">Да! Просто напишите нам через форму обратной связи с темой "Предложение".</div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question">
+                        Как связаться по вопросам сотрудничества?
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">Используйте форму с темой "Сотрудничество" или напишите напрямую на email.</div>
+                </div>
+            </div>
+            <div class="info-block">
+                <h3><i class="fas fa-lightbulb"></i> Инструкция по связи</h3>
+                <ul class="instruction-steps">
+                    <li><span class="step-number">1</span> Заполните форму обратной связи</li>
+                    <li><span class="step-number">2</span> Укажите корректный email для ответа</li>
+                    <li><span class="step-number">3</span> Опишите ваш вопрос максимально подробно</li>
+                    <li><span class="step-number">4</span> Нажмите "Отправить сообщение"</li>
+                    <li><span class="step-number">5</span> Ожидайте ответа в течение 24 часов</li>
+                </ul>
+                <div style="margin-top: 15px; padding: 12px; background: #f8f9fa; border-radius: 10px;">
+                    <i class="fas fa-gem" style="color: #d63384;"></i>
+                    <strong style="color: #d63384;">Совет:</strong> Для быстрого ответа используйте Telegram
+                </div>
+            </div>
+        </div>
+    </main>
+    
+    <footer class="footer-flex">
+        <div class="footer-content">
+            <p>&copy; <span id="current-year"></span> Рябов Анатолий. Все права защищены.</p>
+            <p class="js-status"><i class="fas fa-check-circle"></i> Страница контактов готова к работе!</p>
+        </div>
+    </footer>
+</body>
+</html>

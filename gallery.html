@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Галерея - Мир аниме: культура и искусство Японии</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- НОВАЯ ШАПКА С FLEXBOX -->
+    <header class="main-header">
+        <div class="header-container">
+            <div class="logo">
+                <div class="logo-icon">
+                    <i class="fas fa-dragon"></i>
+                </div>
+                <div class="logo-text">
+                    <h1>Мир аниме</h1>
+                    <p>Культура и искусство Японии</p>
+                </div>
+            </div>
+            <nav>
+                <ul class="flex-nav">
+                    <li><a href="index.html">Главная</a></li>
+                    <li><a href="gallery.html" class="active">Галерея</a></li>
+                    <li><a href="contacts.html">Контакты</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+    
+    <main class="gallery-container">
+        <div class="page-header" style="background: linear-gradient(135deg, #d63384, #ff6b8b); margin-top: 0;">
+            <h1><i class="fas fa-images"></i> Фотогалерея</h1>
+            <p>Коллекция изображений по теме: <span class="theme-name">Мир аниме</span></p>
+        </div>
+        
+        <!-- Панель управления с Flexbox -->
+        <div class="controls-panel">
+            <div class="stats">
+                <div class="stat-item">
+                    <i class="fas fa-image"></i>
+                    Изображений: <span id="image-counter">0</span>
+                </div>
+                <div class="stat-item">
+                    <i class="fas fa-heart"></i>
+                    Всего лайков: <span id="total-likes">0</span>
+                </div>
+            </div>
+            <div class="view-controls">
+                <button id="grid-view" class="view-btn active">
+                    <i class="fas fa-th"></i> Сетка
+                </button>
+                <button id="list-view" class="view-btn">
+                    <i class="fas fa-list"></i> Список
+                </button>
+            </div>
+        </div>
+        
+        <!-- Фильтры с Flexbox -->
+        <div class="filters">
+            <h3><i class="fas fa-filter"></i> Фильтры по жанрам:</h3>
+            <div class="filter-buttons">
+                <button class="filter-btn active" data-filter="all"><i class="fas fa-globe"></i> Все</button>
+                <button class="filter-btn" data-filter="shonen"><i class="fas fa-dragon"></i> Сёнен</button>
+                <button class="filter-btn" data-filter="fantasy"><i class="fas fa-hat-wizard"></i> Фэнтези</button>
+                <button class="filter-btn" data-filter="slice-of-life"><i class="fas fa-coffee"></i> Повседневность</button>
+                <button class="filter-btn" data-filter="mecha"><i class="fas fa-robot"></i> Меха</button>
+                <button class="filter-btn" data-filter="movie"><i class="fas fa-film"></i> Фильмы</button>
+            </div>
+        </div>
+        
+        <!-- ГАЛЕРЕЯ С FLEXBOX -->
+        <div class="gallery-flex" id="image-gallery">
+            <!-- Карточка 1 - Сёнен (Наруто) -->
+            <article class="image-card" data-category="shonen">
+                <div class="card-image">
+                    <img src="Images/naruto.jpg" 
+                         alt="Наруто Узумаки - главный герой аниме Наруто"
+                         class="gallery-img"
+                         loading="lazy"
+                         onerror="this.src='https:/via.placeholder.com/600x400/ff6b8b/ffffff?text=Наруто'">
+                    <div class="image-overlay">
+                        <button class="like-btn" data-id="1">
+                            <i class="far fa-heart"></i>
+                            <span class="like-count">0</span>
+                        </button>
+                        <button class="zoom-btn" onclick="openModal(this)">
+                            <i class="fas fa-expand"></i>
+                        </button>
+                    </div>
+                </div>
+                <div class="card-content">
+                    <h3 class="image-title">Наруто Узумаки</h3>
+                    <p class="image-date"><i class="far fa-calendar"></i> 15 сентября 2024</p>
+                    <p class="image-description">Главный герой аниме "Наруто", ниндзя из деревни Скрытого Листа, мечтающий стать Хокаге. Известен своей решительностью и умением никогда не сдаваться.</p>
+                    <div class="image-tags">
+                        <span class="tag">сёнен</span>
+                        <span class="tag">боевые искусства</span>
+                        <span class="tag">Ninja</span>
+                    </div>
+                </div>
+            </article>
+            
+            <!-- Карточка 2 - Фэнтези (Унесенные призраками) -->
+            <article class="image-card" data-category="fantasy">
+                <div class="card-image">
+                    <img src="Images/ghost.jpg" 
+                         alt="Кадр из аниме Унесенные призраками"
+                         class="gallery-img"
+                         loading="lazy"
+                         onerror="this.src='https:/via.placeholder.com/600x400/d63384/ffffff?text=Унесенные+призраками'">
+                    <div class="image-overlay">
+                        <button class="like-btn" data-id="2">
+                            <i class="far fa-heart"></i>
+                            <span class="like-count">0</span>
+                        </button>
+                        <button class="zoom-btn" onclick="openModal(this)">
+                            <i class="fas fa-expand"></i>
+                        </button>
+                    </div>
+                </div>
+                <div class="card-content">
+                    <h3 class="image-title">Унесенные призраками</h3>
+                    <p class="image-date"><i class="far fa-calendar"></i> 20 сентября 2024</p>
+                    <p class="image-description">Шедевр Хаяо Миядзаки, рассказывающий о девочке Тихиро, попавшей в мир духов и богов японской мифологии. Единственный аниме-фильм, получивший Оскар.</p>
+                    <div class="image-tags">
+                        <span class="tag">фэнтези</span>
+                        <span class="tag">Миядзаки</span>
+                        <span class="tag">Studio Ghibli</span>
+                    </div>
+                </div>
+            </article>
+            
+            <!-- Карточка 3 - Повседневность (Твоё имя) -->
+            <article class="image-card" data-category="slice-of-life">
+                <div class="card-image">
+                    <img src="Images/your name.jpg" 
+                         alt="Кадр из аниме Твоё имя"
+                         class="gallery-img"
+                         loading="lazy"
+                         onerror="this.src='https:/via.placeholder.com/600x400/4a6fa5/ffffff?text=Твоё+имя'">
+                    <div class="image-overlay">
+                        <button class="like-btn" data-id="3">
+                            <i class="far fa-heart"></i>
+                            <span class="like-count">0</span>
+                        </button>
+                        <button class="zoom-btn" onclick="openModal(this)">
+                            <i class="fas fa-expand"></i>
+                        </button>
+                    </div>
+                </div>
+                <div class="card-content">
+                    <h3 class="image-title">Твоё имя</h3>
+                    <p class="image-date"><i class="far fa-calendar"></i> 25 сентября 2024</p>
+                    <p class="image-description">История о парне и девушке, которые загадочным образом меняются телами. Визуально потрясающий фильм с красивой анимацией и захватывающим сюжетом.</p>
+                    <div class="image-tags">
+                        <span class="tag">романтика</span>
+                        <span class="tag">драма</span>
+                        <span class="tag">повседневность</span>
+                    </div>
+                </div>
+            </article>
+            
+            <!-- Карточка 4 - Меха (Евангелион) -->
+            <article class="image-card" data-category="mecha">
+                <div class="card-image">
+                    <img src="Images/eva.jpg" 
+                         alt="Евангелион - аниме про гигантских роботов"
+                         class="gallery-img"
+                         loading="lazy"
+                         onerror="this.src='https:/via.placeholder.com/600x400/2c3e50/ffffff?text=Евангелион'">
+                    <div class="image-overlay">
+                        <button class="like-btn" data-id="4">
+                            <i class="far fa-heart"></i>
+                            <span class="like-count">0</span>
+                        </button>
+                        <button class="zoom-btn" onclick="openModal(this)">
+                            <i class="fas fa-expand"></i>
+                        </button>
+                    </div>
+                </div>
+                <div class="card-content">
+                    <h3 class="image-title">Евангелион</h3>
+                    <p class="image-date"><i class="far fa-calendar"></i> 30 сентября 2024</p>
+                    <p class="image-description">Культовое аниме о подростках, пилотирующих гигантских роботов для защиты человечества от загадочных Ангелов. Глубокий психологизм и философский подтекст.</p>
+                    <div class="image-tags">
+                        <span class="tag">меха</span>
+                        <span class="tag">психология</span>
+                        <span class="tag">фантастика</span>
+                    </div>
+                </div>
+            </article>
+            
+            <!-- Карточка 5 - Сёнен (Атака титанов) -->
+            <article class="image-card" data-category="shonen">
+                <div class="card-image">
+                    <img src="Images/titans.jpg" 
+                         alt="Атака титанов - эпическое аниме"
+                         class="gallery-img"
+                         loading="lazy"
+                         onerror="this.src='https:/via.placeholder.com/600x400/7950f2/ffffff?text=Атака+титанов'">
+                    <div class="image-overlay">
+                        <button class="like-btn" data-id="5">
+                            <i class="far fa-heart"></i>
+                            <span class="like-count">0</span>
+                        </button>
+                        <button class="zoom-btn" onclick="openModal(this)">
+                            <i class="fas fa-expand"></i>
+                        </button>
+                    </div>
+                </div>
+                <div class="card-content">
+                    <h3 class="image-title">Атака титанов</h3>
+                    <p class="image-date"><i class="far fa-calendar"></i> 5 октября 2024</p>
+                    <p class="image-description">Мрачная история о борьбе человечества с гигантскими существами - титанами. Захватывающий сюжет, неожиданные повороты и глубокая философия.</p>
+                    <div class="image-tags">
+                        <span class="tag">экшен</span>
+                        <span class="tag">постапокалипсис</span>
+                        <span class="tag">сёнен</span>
+                    </div>
+                </div>
+            </article>
+            
+            <!-- Карточка 6 - Фэнтези (Клинок, рассекающий демонов) -->
+            <article class="image-card" data-category="fantasy">
+                <div class="card-image">
+                    <img src="Images/demon.jpg" 
+                         alt="Клинок, рассекающий демонов"
+                         class="gallery-img"
+                         loading="lazy"
+                         onerror="this.src='https:/via.placeholder.com/600x400/e03131/ffffff?text=Клинок+рассекающий+демонов'">
+                    <div class="image-overlay">
+                        <button class="like-btn" data-id="6">
+                            <i class="far fa-heart"></i>
+                            <span class="like-count">0</span>
+                        </button>
+                        <button class="zoom-btn" onclick="openModal(this)">
+                            <i class="fas fa-expand"></i>
+                        </button>
+                    </div>
+                </div>
+                <div class="card-content">
+                    <h3 class="image-title">Клинок, рассекающий демонов</h3>
+                    <p class="image-date"><i class="far fa-calendar"></i> 10 октября 2024</p>
+                    <p class="image-description">Танджиро пытается спасти свою сестру, превратившуюся в демона, и отомстить за свою семью. Известен потрясающей анимацией от студии Ufotable.</p>
+                    <div class="image-tags">
+                        <span class="tag">демоны</span>
+                        <span class="tag">меч</span>
+                        <span class="tag">фэнтези</span>
+                    </div>
+                </div>
+            </article>
+            
+            <!-- Карточка 7 - Фильм (Ходячий замок) -->
+            <article class="image-card" data-category="movie">
+                <div class="card-image">
+                    <img src="Images/zamok.jpg" 
+                         alt="Ходячий замок Хаула"
+                         class="gallery-img"
+                         loading="lazy"
+                         onerror="this.src='https:/via.placeholder.com/600x400/0b7285/ffffff?text=Ходячий+замок'">
+                    <div class="image-overlay">
+                        <button class="like-btn" data-id="7">
+                            <i class="far fa-heart"></i>
+                            <span class="like-count">0</span>
+                        </button>
+                        <button class="zoom-btn" onclick="openModal(this)">
+                            <i class="fas fa-expand"></i>
+                        </button>
+                    </div>
+                </div>
+                <div class="card-content">
+                    <h3 class="image-title">Ходячий замок Хаула</h3>
+                    <p class="image-date"><i class="far fa-calendar"></i> 15 октября 2024</p>
+                    <p class="image-description">Софи, превращенная в старуху ведьмой, находит убежище в волшебном замке таинственного Хаула. Красивая сказка о любви и проклятиях от студии Ghibli.</p>
+                    <div class="image-tags">
+                        <span class="tag">сказка</span>
+                        <span class="tag">магия</span>
+                        <span class="tag">Studio Ghibli</span>
+                    </div>
+                </div>
+            </article>
+        </div>
+        
+        <!-- Интересный факт -->
+        <aside class="gallery-info">
+            <h3><i class="fas fa-lightbulb"></i> Интересный факт об аниме</h3>
+            <p>Знаете ли вы? Студия Ghibli была основана в 1985 году Хаяо Миядзаки и Исао Такахатой. Название "Ghibli" происходит от арабского слова "сирокко" (пустынный ветер) и означает "идея приносить свежий ветер в мир анимации".</p>
+        </aside>
+    </main>
+    
+    <!-- НОВЫЙ ГИБКИЙ ФУТЕР -->
+    <footer class="footer-flex">
+        <div class="footer-container">
+            <div class="footer-column">
+                <h4>О сайте</h4>
+                <ul>
+                    <li><a href="#"><i class="fas fa-info-circle"></i> О проекте</a></li>
+                    <li><a href="#"><i class="fas fa-newspaper"></i> Новости</a></li>
+                    <li><a href="#"><i class="fas fa-star"></i> Отзывы</a></li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h4>Навигация</h4>
+                <ul>
+                    <li><a href="index.html"><i class="fas fa-home"></i> Главная</a></li>
+                    <li><a href="gallery.html"><i class="fas fa-camera"></i> Галерея</a></li>
+                    <li><a href="contacts.html"><i class="fas fa-envelope"></i> Контакты</a></li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h4>Контакты</h4>
+                <ul>
+                    <li><i class="fas fa-envelope"></i> anime@world.com</li>
+                    <li><i class="fas fa-phone"></i> +7 (999) 123-45-67</li>
+                    <li><i class="fas fa-map-marker-alt"></i> Москва, Россия</li>
+                </ul>
+                <div class="social-flex">
+                    <a href="#" class="social-icon"><i class="fab fa-telegram"></i></a>
+                    <a href="#" class="social-icon"><i class="fab fa-instagram"></i></a>
+                    <a href="#" class="social-icon"><i class="fab fa-vk"></i></a>
+                    <a href="#" class="social-icon"><i class="fab fa-youtube"></i></a>
+                </div>
+            </div>
+            <div class="footer-column">
+                <h4>Подписка</h4>
+                <p style="margin-bottom: 15px;">Подпишитесь на новости</p>
+                <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+                    <input type="email" placeholder="Ваш email" style="flex: 1; padding: 10px; border-radius: 10px; border: none;">
+                    <button style="padding: 10px 20px; background: #ff6b8b; border: none; border-radius: 10px; color: white; cursor: pointer;">Подписаться</button>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; <span id="current-year">2024</span> Рябов Анатолий. Все права защищены.</p>
+            <p style="font-size: 12px; margin-top: 10px;">Разработано с любовью к аниме</p>
+        </div>
+    </footer>
+    
+    <!-- Модальное окно для увеличения изображений -->
+    <div id="imageModal" class="modal" onclick="closeModalOnClick(event)">
+        <span class="close-modal" onclick="closeModal()">&times;</span>
+        <img class="modal-content" id="modalImg">
+        <div class="modal-caption" id="modalCaption"></div>
+    </div>
+    
+    <script src="script.js"></script>
+</body>
+</html>
